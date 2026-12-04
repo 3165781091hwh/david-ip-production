@@ -75,6 +75,19 @@
 
 ②济南市大学城实验狗——济南市大学城实验高级中学的IP形象。它是一个体育生小狗。
 
+<p align="center">
+  <img src="assets/case02-key-visual.webp" width="300" alt="济南市大学城实验狗 · 主视觉">
+  <img src="assets/case02-turnaround.webp" width="430" alt="济南市大学城实验狗 · 三视图">
+</p>
+
+<p align="center">
+  <img src="assets/case02-stickers.webp" width="680" alt="济南市大学城实验狗 · 表情贴纸">
+</p>
+
+<p align="center">
+  <img src="assets/case02-merch.webp" width="330" alt="济南市大学城实验狗 · 文创产品概念图">
+</p>
+
 ### 一个额外的问题
 
 唯一需要您上心的是：使用什么途径生成图像、视频。如果您的AI agent本身有多模态生成的能力，那当然可以，您只需要担心额度问题。如果您的AI agent不具有多模态生成能力，那么可能需要您“额外找一个图像、视频生成模型”。如果是您部署在本地的模型或组件，例如comfyui，您可以命令AI agent来尝试连接。如果是其他AI agent不易操作的闭源模型或组件（如网页端的即梦seedance），您可以让AI agent来为您生成“适用此模型的提示词”，然后您自行输入。
