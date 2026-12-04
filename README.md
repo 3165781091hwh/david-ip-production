@@ -49,6 +49,30 @@
 
 ①山小路——济南山大路街道的IP形象。选用了比较大众化的形象和风格。另外，她并非虚构人物，而是确实存在的生物，是周边居民“想要下班”“想要旅游”“想玩”的意念化作的小精灵。有视频为证。
 
+<p align="center">
+  <img src="assets/case-key-visual.webp" width="300" alt="山小路 · 主视觉">
+  <img src="assets/case-turnaround.webp" width="300" alt="山小路 · 三视图">
+</p>
+
+<p align="center">
+  <img src="assets/stickers.webp" width="680" alt="山小路 · 表情包">
+</p>
+
+<p align="center">
+  <img src="assets/posters.webp" width="680" alt="山小路 · 海报">
+</p>
+
+<p align="center">
+  <img src="assets/merch.webp" width="330" alt="山小路 · 文创产品概念图">
+  <img src="assets/wechat-kit.webp" width="330" alt="山小路 · 微信公众号组件">
+</p>
+
+<p align="center">
+  <img src="assets/video-01-green-screen.webp" width="220" alt="山小路 · 绿幕视频素材">
+  <img src="assets/video-02-scene.webp" width="220" alt="山小路 · 场景视频素材">
+  <img src="assets/video-03-ar.webp" width="220" alt="山小路 · AR 视频素材">
+</p>
+
 ②济南市大学城实验狗——济南市大学城实验高级中学的IP形象。它是一个体育生小狗。
 
 ### 一个额外的问题
