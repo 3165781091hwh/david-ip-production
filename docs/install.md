@@ -10,6 +10,7 @@ git clone <this-repo> david-ip-production
 
 | Agent | 目标路径 |
 | --- | --- |
+| 通用 Agent Skills 目录 | `~/.agents/skills/david-ip-production` |
 | Reasonix（Windows） | `%APPDATA%\reasonix\skills\david-ip-production` |
 | Reasonix（macOS / Linux） | `~/.config/reasonix/skills/david-ip-production` |
 | Claude Code | `~/.claude/skills/david-ip-production` |
@@ -18,15 +19,15 @@ git clone <this-repo> david-ip-production
 Windows 快速安装（PowerShell）：
 
 ```powershell
-git clone <this-repo> "$env:APPDATA\reasonix\skills\david-ip-production"
+git clone <this-repo> "$env:USERPROFILE\.agents\skills\david-ip-production"
 ```
 
 ## 2. 验证是否被加载
 
-新开一个会话，让 Agent 复述规则，能答出 **G-1 ~ G-5** 即加载成功：
+新开一个会话，让 Agent 复述规则，能答出 **G-1 ~ G-6**、并指出「最小可用锚点是三视图，已有 IP 的三件资产不必全齐」即加载成功：
 
 ```
-列出 david-ip-production 的五条通用规则，并说明三视图为什么是唯一参考图。
+列出 david-ip-production 的通用规则，并说明三视图为什么是唯一参考图、已有 IP 最少需要哪件资产。
 ```
 
 若未被识别，依次检查：
@@ -57,6 +58,8 @@ python scripts/comfy_run.py --probe
 地址与字体登记在仓库根目录的 `config.local.md`（已被 `.gitignore` 排除，不与 `git pull` 冲突）：
 
 ```text
+# 每行一条「键=值」；值含空格或中文时无需引号，首尾空白自动忽略；# 开头为注释
+# 可写多行 MANUAL_PATH，按顺序尝试，取第一个可读的文件
 COMFYUI_URL=http://127.0.0.1:8188
 MANUAL_PATH=D:/<your-path>/ComfyUI-Qwen-Image-2.1 部署与工作流手册.md
 FONT_DIR=C:/Users/<you>/Fonts
@@ -79,7 +82,7 @@ python scripts/comfy_run.py --prompt "…" --size 1024x1024 --out output/a.png
 python scripts/comfy_run.py --mode edit --ref assets/turnaround.png --prompt "…" --out output/b.png
 ```
 
-`MANUAL_PATH` 指向的是自己的手册，**仓库不内置任何人的本地手册**，也不建议把手册放进仓库（通常含个人目录、硬件信息与私人素材路径）。
+`MANUAL_PATH` 指向的是自己的手册，**仓库不内置任何人的本地手册**，也不建议把手册放进仓库（通常含个人目录、硬件信息与私人素材路径）。手册均无法读取时，Agent 会主动向你要新路径——把新路径写回 `config.local.md` 即可。
 
 ### 字体
 
@@ -101,7 +104,7 @@ cd david-ip-production
 git pull
 ```
 
-如果本地改过 `SKILL.md` 等受版本管理的文件，先 `git stash` 或在拉取后重新应用。本地手册路径写在 `config.local.md` 中，该文件不进入版本管理，更新时不受影响。
+如果本地改过 `SKILL.md` 等受版本管理的文件，先 `git stash` 或在拉取后重新应用。本地配置写在 `config.local.md` 中，该文件不进入版本管理，更新时不受影响。
 
 ## 5. 目录约定
 
@@ -110,12 +113,17 @@ git pull
 ```text
 <workspace>/
 ├─ <ip-name>/
-│  ├─ assets/     # 三视图、主视觉（含配色与字体参考）
-│  ├─ stickers/   # 表情包成品
+│  ├─ ip-assets.md   # 资产清单：路径、版本、定稿日期、配色与字体气质、角色设定卡（可选）
+│  ├─ assets/        # 白底人设图、三视图、主视觉（文件名含版本）
+│  ├─ stickers/      # 表情包成品
 │  ├─ posters/
-│  ├─ wechat/     # HTML/CSS 组件与预览页
+│  ├─ wechat/        # HTML/CSS 组件与预览页
 │  ├─ merch/
 │  └─ video/
 ```
 
-同一 IP 的所有产物集中在自己的目录里，三视图放在 `assets/` 最外层，便于每次生成时挂参考图。
+同一 IP 的所有产物集中在自己的目录里，三视图放在 `assets/` 最外层，便于每次生成时挂参考图；每次使用已有资产前先查 `ip-assets.md`。
+
+## 6. 非 Agent（纯粘贴）用法
+
+不通过 Agent、直接把内容粘进网页聊天框时，`SKILL.md` 的按需读取无法工作。改贴 `paste/` 下的卡片：`极简卡.md`（web 端首选）或 `总卡.md` + 一张板块卡（+ 需求），用法与能力降级对照见 `paste/README.md`。`paste/` 与 `SKILL.md`、`references/` 同源，改规则时须同步。

@@ -4,7 +4,7 @@
 
 | 范围 | 许可 |
 | --- | --- |
-| 代码与文档：`SKILL.md`、`references/`、`agents/`、`docs/`、`README.md` | [MIT](LICENSE) |
+| 代码与文档：`SKILL.md`、`references/`、`agents/`、`docs/`、`evals/`、`README.md`、`CHANGELOG.md` | [MIT](LICENSE) |
 | 案例图：`assets/` 目录下全部文件 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh) |
 
 ## assets/ 例外说明
@@ -19,6 +19,10 @@
 建议署名格式：
 山小路 IP 资产案例 © 2026 <作者> · CC BY-NC 4.0 · 来源：david-ip-production
 ```
+
+## 来源说明
+
+本 Skill 由 `david-ip-production`（v1.2）修订而来，案例素材沿用自原仓库，许可条款不变。
 
 ## 第三方权利
 
